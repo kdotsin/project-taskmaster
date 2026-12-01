@@ -1,5 +1,6 @@
 import e from "express";
-import { Project } from "../../models/Project.js";
+import Project from "../../models/Project.js";
+import Task from "../../models/Task.js";
 import { authMiddleware } from "../../utils/auth.js";
 
 const router = e.Router();
@@ -22,7 +23,7 @@ router.get('/:id', async (req, res) => {
     if (!findProject) {
       return res.status(404).json({ message: 'Project not found' });
     }
-    if (findProject.user != req.user._id) {
+    if (findProject.user.toString() != req.user._id) {
       return res.status(404).json({ message: 'User is not authorize to look at this Bookmark' });
     }
     res.status(201).json(findProject);
@@ -78,5 +79,37 @@ router.delete('/:id', async (req, res) => {
     res.status(500).json(err);
   }
 });
+
+router.post('/:id/tasks', async (req, res) => {
+  try {
+    const findProj = await Project.findById(req.params.id)
+
+    if (findProj.user != req.user._id) {
+      return res.status(403).json({ message: 'User is not authorized to create this task.' });
+    }
+
+    const task = await Task.create({
+      ...req.body,
+    });
+    res.status(201).json(proj);
+  } catch (err) {
+    res.status(400).json(err);
+  }
+});
+
+router.get('/:id/tasks', async (req, res) => {
+  try {
+    const findProj = await Project.findById(req.params.id)
+
+    if (findProj.user != req.user._id) {
+      return res.status(403).json({ message: 'User is not authorized to retrieve tasks.' });
+    }
+
+    const tasks = await Task.find({ project: id });
+    res.status(200).json(tasks);
+  } catch (err) {
+    res.status(500).json(err);
+  }
+})
  
 export default router;

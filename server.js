@@ -10,4 +10,9 @@ async function startServer() {
   app.listen(PORT, () => { console.log('Server running at localhost:', PORT) });
 }
 
+app.use(e.urlencoded({ extended: true }));
+app.use(e.json());
+
+app.use(router)
+
 startServer();

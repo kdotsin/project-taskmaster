@@ -47,3 +47,5 @@ router.post('/login', async (req, res) => {
     res.status(500).json({ error: 'cannot log in', details: err.message})
   }
 });
+
+export default router;

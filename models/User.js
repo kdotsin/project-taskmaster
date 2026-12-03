@@ -1,3 +1,6 @@
+import { Schema, model } from "mongoose";
+import bcrypt from 'bcrypt';
+
 const userSchema = new Schema({
   username: {
     type: String,

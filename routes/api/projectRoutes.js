@@ -90,8 +90,9 @@ router.post('/:id/tasks', async (req, res) => {
 
     const task = await Task.create({
       ...req.body,
+      project: findProj._id,
     });
-    res.status(201).json(proj);
+    res.status(201).json(task);
   } catch (err) {
     res.status(400).json(err);
   }
@@ -105,7 +106,7 @@ router.get('/:id/tasks', async (req, res) => {
       return res.status(403).json({ message: 'User is not authorized to retrieve tasks.' });
     }
 
-    const tasks = await Task.find({ project: id });
+    const tasks = await Task.find({ project: req.params.id });
     res.status(200).json(tasks);
   } catch (err) {
     res.status(500).json(err);
